@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Noël Solidaire</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Jost', Arial, sans-serif;
+            font-weight: 400;
+            background: #f5f2eb url("sapin.png") center center / cover no-repeat fixed;
+            color: #51432d;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px 35px;
+            background: rgba(255, 255, 255, 0.35);
+            border-bottom: 1px solid rgba(184, 155, 95, 0.4);
+            backdrop-filter: blur(5px);
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 64px;
+            font-weight: 400;
+            letter-spacing: 0;
+            color: #51432d;
+            margin: 0 0 18px;
+        }
+
+        header p {
+            font-size: 12px;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header::after {
+            content: "";
+            display: block;
+            width: 65px;
+            height: 1px;
+            background: #b69a60;
+            margin: 25px auto 0;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        h2 {
+            font-family: 'Jost', sans-serif;
+            font-size: 30px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: #68512e;
+            margin-top: 0;
+        }
+
+        main > h2 {
+            text-align: center;
+            font-size: 34px;
+            margin-bottom: 30px;
+        }
+
+        h3 {
+            font-size: 16px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            color: #68512e;
+        }
+
+        .indicateurs {
+            display: flex;
+            gap: 20px;
+        }
+
+        .carte {
+            background: rgba(255, 253, 248, 0.92);
+            padding: 30px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            border: 1px solid #d5c19b;
+            box-shadow: 0 8px 30px rgba(80, 60, 30, 0.08);
+            backdrop-filter: blur(12px);
+        }
+
+        .indicateurs .carte {
+            flex: 1;
+            text-align: center;
+            border-top: 2px solid #b69a60;
+        }
+
+        .nombre {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 52px;
+            font-weight: 400;
+            color: #92743d;
+            margin: 15px 0;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            color: #554b3c;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px;
+            margin: 8px 0;
+            border: 1px solid #ded3bf;
+            border-radius: 7px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #40382d;
+            font-family: 'Jost', Arial, sans-serif;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: #b69a60;
+            box-shadow: 0 0 0 3px rgba(182, 154, 96, 0.12);
+        }
+
+        button {
+            background: linear-gradient(135deg, #92743d, #b69a60);
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 8px 3px;
+            font-family: 'Jost', sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            filter: brightness(1.08);
+            transform: translateY(-2px);
+        }
+
+        .modifier {
+            background: #92743d;
+        }
+
+        .supprimer {
+            background: #985b55;
+        }
+
+        .annuler {
+            background: #89847a;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #e6dece;
+            text-align: left;
+        }
+
+        th {
+            background: #8c703c;
+            color: white;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        tbody tr:hover {
+            background: #f7f1e5;
+        }
+
+        .tableau {
+            overflow-x: auto;
+            border-radius: 7px;
+        }
+
+        #message {
+            font-weight: 500;
+        }
+
+        #listeProduits, #listeCategories {
+            list-style: none;
+            padding: 0;
+            margin-top: 25px;
+            counter-reset: classement;
+        }
+
+        #listeProduits li,
+        #listeCategories li {
+            counter-increment: classement;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 18px;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid #e8dfce;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1.6;
+            letter-spacing: 0.2px;
+            transition: 0.3s;
+        }
+
+        #listeProduits li::before,
+        #listeCategories li::before {
+            content: counter(classement, decimal-leading-zero);
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eee5d3;
+            color: #806738;
+            border-radius: 50%;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 400;
+            font-size: 19px;
+        }
+
+        #listeProduits li:hover,
+        #listeCategories li:hover {
+            transform: translateX(4px);
+            border-color: #b69a60;
+            background: #fffaf0;
+        }
+
+        #listeCategories {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        #listeCategories li {
+            margin: 0;
+            min-height: 80px;
+            text-transform: capitalize;
+        }
+
+        #listeProduits li:first-child,
+        #listeCategories li:first-child {
+            background: linear-gradient(120deg, #fffdfa, #f1e8d5);
+            border-color: #d5c19b;
+        }
+
+        #neige {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .flocon {
+            position: absolute;
+            top: -20px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+            animation: tomber linear infinite;
+        }
+
+        @keyframes tomber {
+            0% {
+                transform: translateY(-20px) translateX(0);
+            }
+
+            100% {
+                transform: translateY(110vh) translateX(70px);
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(255, 253, 248, 0.8);
+            border-top: 1px solid #d5c19b;
+            color: #806738;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 42px;
+            }
+
+            header p {
+                font-size: 10px;
+            }
+
+            h2, main > h2 {
+                font-size: 25px;
+            }
+
+            .indicateurs {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .carte {
+                padding: 20px;
+            }
+
+            main {
+                padding: 12px;
+            }
+
+            #listeCategories {
+                grid-template-columns: 1fr;
+            }
+
+            #listeProduits li,
+            #listeCategories li {
+                padding: 12px;
+                gap: 12px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #neige {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="neige" aria-hidden="true"></div>
+
+<header>
+    <h1>Noël Solidaire</h1>
+    <p>Tableau de bord de la collecte de jouets</p>
+</header>
+
+<main>
+
+    <h2>Tableau de bord</h2>
+
+    <div class="indicateurs">
+
+        <div class="carte">
+            <h3>Souhaits des enfants</h3>
+            <div class="nombre" id="totalSouhaits">0</div>
+        </div>
+
+        <div class="carte">
+            <h3>Jouets collectés</h3>
+            <div class="nombre" id="totalDons">0</div>
+        </div>
+
+    </div>
+
+    <section class="carte">
+
+        <h2 id="titreFormulaire">Enregistrer un don</h2>
+
+        <form id="formDon">
+
+            <label for="donneur">Nom du donneur</label>
+            <input id="donneur" required>
+
+            <label for="produit">Nom du produit</label>
+            <input id="produit" required>
+
+            <label for="categorie">Catégorie</label>
+            <select id="categorie" required></select>
+
+            <label for="quantite">Quantité</label>
+            <input id="quantite" type="number" min="1" step="1" value="1" required>
+
+            <button type="submit" id="boutonDon">
+                Enregistrer le don
+            </button>
+
+            <button type="button" id="annuler" class="annuler" hidden>
+                Annuler
+            </button>
+
+        </form>
+
+        <p id="message"></p>
+
+    </section>
+
+    <section class="carte">
+
+        <h2>Liste des dons</h2>
+
+        <label for="filtreCategorie">Filtrer par catégorie</label>
+
+        <select id="filtreCategorie">
+            <option value="">Toutes les catégories</option>
+        </select>
+
+        <div class="tableau">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Donneur</th>
+                        <th>Produit</th>
+                        <th>Catégorie</th>
+                        <th>Quantité</th>
+                        <th>Date de réception</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="listeDons"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <section class="carte">
+        <h2>Produits les plus demandés</h2>
+        <ul id="listeProduits"></ul>
+    </section>
+
+    <section class="carte">
+        <h2>Catégories les plus demandées</h2>
+        <ul id="listeCategories"></ul>
+    </section>
+
+</main>
+
+<footer>
+    Noël Solidaire — Ensemble, offrons la magie de Noël
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+    const neige = document.getElementById("neige");
+
+    for (let i = 0; i < 80; i++) {
+        const flocon = document.createElement("span");
+        const taille = 2 + Math.random() * 6;
+
+        flocon.className = "flocon";
+        flocon.style.width = taille + "px";
+        flocon.style.height = taille + "px";
+        flocon.style.left = Math.random() * 100 + "%";
+        flocon.style.opacity = 0.4 + Math.random() * 0.6;
+        flocon.style.animationDuration = (7 + Math.random() * 12) + "s";
+        flocon.style.animationDelay = (-Math.random() * 20) + "s";
+
+        neige.appendChild(flocon);
+    }
+
+    function nettoyerEmojis() {
+        const elements = document.querySelectorAll(
+            "h1, h2, h3, button, #message"
+        );
+
+        elements.forEach(element => {
+            const texte = element.textContent;
+            const nouveauTexte = texte
+                .replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, "")
+                .trim();
+
+            if (texte.trim() !== nouveauTexte) {
+                element.textContent = nouveauTexte;
+            }
+        });
+    }
+
+    nettoyerEmojis();
+
+    const observerEmojis = new MutationObserver(nettoyerEmojis);
+
+    observerEmojis.observe(document.querySelector("main"), {
+        childList: true,
+        characterData: true,
+        subtree: true
+    });
+</script>
+
+</body>
+</html>
